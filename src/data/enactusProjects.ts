@@ -88,7 +88,7 @@ export async function fetchEnactusProjects(): Promise<EnactusProject[]> {
       summary:
         "Transforms invasive reeds into useful products while supporting Indigenous communities.",
       overview:
-        "REEDify is all about creating impact through resourcefulness and connection. The team turns invasive reed species into useful products like bug repellents and fire logs, reducing environmental harm while supporting Indigenous communities like the Caldwell First Nation. With a focus on sustainability and social responsibility.",
+        "REEDify is all about creating impact through resourcefulness and connection. The team turns invasive reed species into useful products like bug repellents and fire logs, reducing environmental harm while supporting Indigenous communities like the Caldwell First Nation. The venture focuses on sustainability and social responsibility.",
       members: [
         {
           name: "Massimo Gualtieri",

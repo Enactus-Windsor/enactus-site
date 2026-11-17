@@ -61,24 +61,20 @@ export default function TeamCard({
       <div className="mt-6 flex flex-col">
         <div className="flex flex-col">
           {!isBoardMember && (
-            <h3 className="text-sm font-serif text-primary min-h-12 mb-2 sm:text-base xl:text-lg">
+            <p className="break-words text-sm text-gray-700 min-h-12 mb-2 sm:text-base xl:text-lg">
               {member.role}
               {member.department && ` - ${member.department}`}
-            </h3>
+            </p>
           )}
 
           <div className="flex flex-col w-full mb-4">
-            <h1 className="text-lg font-semibold font-serif sm:text-2xl xl:text-3xl sm:font-medium">
-              {firstName || member.name}
-            </h1>
-            {lastName && (
-              <h1 className="text-lg font-semibold font-serif sm:text-2xl xl:text-3xl sm:font-medium">
-                {lastName}
-              </h1>
-            )}
+            <h3 className="break-words text-lg font-semibold sm:text-2xl xl:text-3xl">
+              <span className="block">{firstName || member.name}</span>
+              {lastName && <span className="block">{lastName}</span>}
+            </h3>
           </div>
           {isBoardMember && (
-            <p className="text-sm font-serif text-primary min-h-12 sm:text-base xl:text-lg">
+            <p className="break-words text-sm text-gray-700 min-h-12 sm:text-base xl:text-lg">
               {member.title ?? member.role}
             </p>
           )}
@@ -88,13 +84,13 @@ export default function TeamCard({
         {member.linkedin && member.linkedin.trim() !== "" && (
           <a
             href={member.linkedin}
-            aria-label={`${member.name} on LinkedIn`}
+            aria-label={`Connect with ${member.name.trim()} on LinkedIn`}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex items-center sm:mt-12"
           >
             <div className="p-1 w-8 h-8 sm:w-12 sm:h-12 bg-white text-[#0A66C2] text-sm font-medium rounded hover:bg-[#0A66C2] hover:text-white transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   fill="currentColor"
                   d="M6.94 5a2 2 0 1 1-4-.002a2 2 0 0 1 4 .002M7 8.48H3V21h4zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91z"

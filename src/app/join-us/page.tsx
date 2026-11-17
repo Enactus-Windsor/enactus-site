@@ -15,7 +15,7 @@ export default function JoinUs() {
   return (
     <div className="min-h-screen bg-white text-black">
       {/* HERO */}
-      <section className="relative isolate flex min-h-[76vh] items-end overflow-hidden bg-black pt-32 sm:min-h-[82vh]">
+      <section className="relative isolate flex min-h-[76vh] items-end overflow-hidden bg-black site-top-space sm:min-h-[82vh]">
         <Image
           src={teamPicture}
           alt="Join Enactus Windsor"
@@ -28,7 +28,7 @@ export default function JoinUs() {
         <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-black/80 to-transparent" />
 
         <div className="mx-auto w-full max-w-6xl px-6 pb-14 sm:px-8 sm:pb-16 lg:px-10">
-          <div className="max-w-3xl border-l-8 border-[rgba(255,196,0,0.9)] bg-black px-6 py-7 text-left shadow-[0_18px_50px_-28px_rgba(0,0,0,0.95)] sm:px-8 sm:py-8">
+          <div className="max-w-3xl border-l-8 border-brand bg-black px-6 py-7 text-left shadow-[0_18px_50px_-28px_rgba(0,0,0,0.95)] sm:px-8 sm:py-8">
             <h1 className="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
               Join Enactus Windsor
             </h1>
@@ -40,7 +40,7 @@ export default function JoinUs() {
               href={applicationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center justify-center rounded bg-[rgba(255,196,0,0.95)] px-8 py-4 text-base font-bold text-black shadow-[0_16px_36px_-20px_rgba(0,0,0,0.9)] transition hover:bg-yellow-300 sm:px-10 sm:text-lg"
+              className="button-primary mt-8 px-8 py-4 shadow-[0_16px_36px_-20px_rgba(0,0,0,0.9)] sm:px-10"
             >
               Click Here to Review Open Roles and Apply
             </a>
@@ -48,11 +48,11 @@ export default function JoinUs() {
         </div>
       </section>
 
-      <main className="w-full">
+      <div className="w-full">
         {SHOW_OPEN_ROLES_PDF && (
           <section className="bg-white px-6 py-14 sm:px-8 lg:px-10">
             <div className="mx-auto w-full max-w-6xl">
-              <div className="mb-6 border-l-8 border-[rgba(255,196,0,0.9)] pl-5">
+              <div className="mb-6 border-l-8 border-brand pl-5">
                 <p className="text-3xl font-extrabold tracking-tight text-black sm:text-4xl">
                   Open Roles
                 </p>
@@ -62,7 +62,7 @@ export default function JoinUs() {
               </div>
 
               <div className="overflow-hidden rounded border border-neutral-200 bg-white shadow-[0_18px_45px_-32px_rgba(0,0,0,0.55)]">
-                <div className="h-2 bg-[rgba(255,196,0,0.9)]" />
+                <div className="h-2 bg-brand" />
                 <iframe
                   src="/openRoles.pdf"
                   className="h-[600px] w-full bg-white md:h-[720px]"
@@ -77,7 +77,7 @@ export default function JoinUs() {
         <section className="bg-neutral-50 px-6 py-16 sm:px-8 lg:px-10">
           <div className="mx-auto w-full max-w-6xl">
             <header className="max-w-4xl">
-              <div className="mb-5 h-2 w-24 bg-[rgba(255,196,0,0.9)]" />
+              <div className="mb-5 h-2 w-24 bg-brand" />
               <h2 className="text-4xl font-extrabold tracking-tight text-black sm:text-5xl">
                 Why Join Enactus Windsor
               </h2>
@@ -111,9 +111,9 @@ export default function JoinUs() {
               ].map((item, index) => (
                 <article
                   key={item.title}
-                  className="h-full rounded border border-neutral-200 bg-white p-6 shadow-[0_16px_34px_-30px_rgba(0,0,0,0.7)] transition duration-300 hover:-translate-y-1 hover:border-yellow-400"
+                  className="h-full rounded border border-neutral-200 bg-white p-6 shadow-[0_16px_34px_-30px_rgba(0,0,0,0.7)] transition duration-300 hover:-translate-y-1 hover:border-brand"
                 >
-                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[rgba(255,196,0,0.95)]">
+                  <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-brand-ink">
                     0{index + 1}
                   </p>
                   <h3 className="mt-3 text-xl font-extrabold leading-tight text-black">
@@ -126,7 +126,7 @@ export default function JoinUs() {
               ))}
             </div>
 
-            <div className="mt-10 border-l-8 border-[rgba(255,196,0,0.9)] bg-black p-6 text-white sm:p-8">
+            <div className="mt-10 border-l-8 border-brand bg-black p-6 text-white sm:p-8">
               <div className="mx-auto max-w-3xl text-center">
                 <h3 className="text-2xl font-extrabold text-white sm:text-3xl">
                   Make Your Degree Mean More
@@ -145,13 +145,13 @@ export default function JoinUs() {
         <section className="bg-black px-6 py-16 text-center text-white sm:px-8 lg:px-10">
           <div className="mx-auto max-w-4xl">
             <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">
-              Questions about Applying?
+              Questions About Applying?
             </h2>
             <p className="mt-4 text-white/85">
               Send an e-mail to{" "}
               <a
                 href="mailto:enactus@uwindsor.ca"
-                className="font-semibold text-[rgba(255,196,0,0.95)] hover:underline"
+                className="font-semibold text-brand hover:underline"
               >
                 enactus@uwindsor.ca
               </a>
@@ -160,13 +160,13 @@ export default function JoinUs() {
               href={applicationUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center justify-center rounded bg-[rgba(255,196,0,0.95)] px-8 py-4 text-base font-bold text-black transition hover:bg-yellow-300 sm:px-10 sm:text-lg"
+              className="button-primary mt-8 px-8 py-4 sm:px-10"
             >
               Click Here to Review Open Roles and Apply
             </a>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

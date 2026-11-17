@@ -1,20 +1,17 @@
+import type { Metadata } from "next";
 import Image from "next/image";
-import { Archivo } from "next/font/google";
-import TeamCard from "@/components/TeamCard";
+import TeamCard from "@/components/TeamCard"; // your existing card
 import { fetchEnactusTeams } from "@/data/enactusApi";
 import { toTeamCardMember } from "@/utils/enactusAdapter";
 
-const teamHeadlineFont = Archivo({
-  subsets: ["latin"],
-  weight: ["800"],
-});
+export const metadata: Metadata = { title: "Our Team" };
 
 export default async function EnactusTeams() {
   const teams = await fetchEnactusTeams();
 
   const enactusBlack = "/images/teambanner.jpg";
   return (
-    <div className="relative min-h-screen flex flex-col w-full bg-white pt-24 sm:pt-28">
+    <div className="relative min-h-screen flex flex-col w-full bg-white pt-[var(--site-header-h)]">
       <div className="absolute inset-x-0 top-0 h-[520px] sm:h-[700px] lg:h-[760px] z-0 pointer-events-none">
         <Image
           src={enactusBlack}
@@ -30,16 +27,16 @@ export default async function EnactusTeams() {
       {/* Overlay header */}
       <div className="mt-12 mb-64 flex items-start justify-center overflow-hidden z-10 sm:mt-16 sm:mb-[28rem] lg:mb-[32rem]">
         <div className="flex flex-col items-center justify-center gap-2">
-          <div className="flex flex-col items-center justify-center w-fit bg-[rgba(255,196,0,0.9)] bg-opacity-20">
+          <div className="flex flex-col items-center justify-center w-fit bg-brand bg-opacity-20">
             <h1
-              className={`${teamHeadlineFont.className} px-16 py-2 text-4xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-5xl md:text-6xl lg:text-7xl`}
+              className="font-heading px-16 py-2 text-4xl font-extrabold tracking-tight text-white drop-shadow-md sm:text-5xl md:text-6xl lg:text-7xl"
             >
               Enactus Windsor – Our Team
             </h1>
           </div>
           <div className="flex flex-col items-center justify-center">
-            <div className="w-screen bg-primary h-0.5 mb-1" />
-            <div className="w-screen bg-primary h-1" />
+            <div className="w-screen bg-brand h-0.5 mb-1" />
+            <div className="w-screen bg-brand h-1" />
           </div>
         </div>
       </div>

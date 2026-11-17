@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import OurSupporters from "@/components/OurSupporters";
-import { Archivo } from "next/font/google";
 
 import enactusyellow from "@/assets/enactusyellow.png";
 
@@ -17,10 +17,8 @@ import { fetchEnactusProjects } from "@/data/enactusProjects";
 import type { EnactusProject } from "@/types/enactus";
 import ProjectsCarousel from "@/components/ProjectsCarousel";
 
-const heroHeadlineFont = Archivo({
-  subsets: ["latin"],
-  weight: ["800"],
-});
+
+export const metadata: Metadata = { title: "Home" };
 
 export default async function Home() {
   const projects: EnactusProject[] = await fetchEnactusProjects();
@@ -42,9 +40,9 @@ export default async function Home() {
 
         <div className="mx-auto flex w-full max-w-6xl flex-col items-center px-4 pb-12 text-center sm:px-6 sm:pb-16">
           <h1
-            className={`${heroHeadlineFont.className} max-w-6xl uppercase leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl`}
+            className="font-heading max-w-6xl uppercase leading-[0.9] tracking-tight sm:text-6xl lg:text-7xl"
           >
-            <span className="block text-5xl text-[rgba(255,196,0,0.9)] [text-shadow:0_8px_22px_rgba(0,0,0,0.6)] sm:text-7xl lg:text-8xl">
+            <span className="block text-5xl text-brand [text-shadow:0_8px_22px_rgba(0,0,0,0.6)] sm:text-7xl lg:text-8xl">
               Local Solutions To
             </span>
             <span className="mt-1 block text-5xl text-white [text-shadow:0_10px_24px_rgba(0,0,0,0.65)] sm:text-7xl lg:text-8xl">
@@ -53,11 +51,11 @@ export default async function Home() {
           </h1>
 
           <div className="mt-5 flex items-center gap-3 sm:gap-5">
-            <span className="h-[3px] w-12 bg-[rgba(255,196,0,0.9)] sm:w-20" />
+            <span className="h-[3px] w-12 bg-brand sm:w-20" />
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-white [text-shadow:0_3px_10px_rgba(0,0,0,0.45)] [-webkit-text-stroke:0.7px_rgba(0,0,0,0.45)] sm:text-sm">
               Through Entrepreneurship
             </p>
-            <span className="h-[3px] w-12 bg-[rgba(255,196,0,0.9)] sm:w-20" />
+            <span className="h-[3px] w-12 bg-brand sm:w-20" />
           </div>
         </div>
       </section>

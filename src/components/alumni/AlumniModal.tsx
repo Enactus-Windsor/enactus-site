@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import type { Alumnus } from "@/data/alumni";
-import { SERIF } from "./AlumniCard";
 
 type AlumniModalProps = {
   alumnus: Alumnus;
@@ -125,22 +124,22 @@ export default function AlumniModal({ alumnus, onClose }: AlumniModalProps) {
           {/* Right: bio + quote + linkedin + spotlight Q&A */}
           <div className="px-6 pb-11 pt-[52px] sm:px-11">
             <div className="mb-3.5 flex items-center gap-2.5">
-              <span className="inline-block h-[3px] w-[22px] rounded-sm bg-yellow-400" />
-              <span className={`${SERIF} text-sm font-semibold text-yellow-800`}>
+              <span className="inline-block h-[3px] w-[22px] rounded-sm bg-brand" />
+              <span className="text-sm font-semibold text-brand-ink">
                 {alumnus.role} · {alumnus.company}
               </span>
             </div>
             <h2
               id="alumni-modal-name"
-              className={`${SERIF} mb-[22px] text-[34px] font-bold leading-[1.05] tracking-[-0.02em] text-neutral-900`}
+              className="mb-[22px] text-[34px] font-bold leading-[1.05] tracking-[-0.02em] text-neutral-900"
             >
               {alumnus.name}
             </h2>
 
             <p className="mb-[26px] text-base leading-[1.68] text-zinc-700">{alumnus.bio}</p>
 
-            <blockquote className="mb-[30px] rounded-r-lg border-l-[3px] border-yellow-400 bg-[#fdfaf0] px-6 py-5">
-              <p className={`${SERIF} m-0 text-[17px] italic leading-[1.55] text-neutral-900`}>
+            <blockquote className="mb-[30px] rounded-r-lg border-l-[3px] border-brand bg-[#fdfaf0] px-6 py-5">
+              <p className="m-0 text-[17px] italic leading-[1.55] text-neutral-900">
                 “{alumnus.quote}”
               </p>
             </blockquote>
@@ -161,7 +160,7 @@ export default function AlumniModal({ alumnus, onClose }: AlumniModalProps) {
 
             <section className="mt-10 border-t border-[#ececec] pt-8">
               <div className="mb-6 flex items-center gap-2.5">
-                <span className="inline-block h-[3px] w-[22px] rounded-sm bg-yellow-400" />
+                <span className="inline-block h-[3px] w-[22px] rounded-sm bg-brand" />
                 <span className="text-[13px] font-semibold uppercase tracking-[.14em] text-zinc-600">
                   Alumni Spotlight
                 </span>
@@ -169,7 +168,7 @@ export default function AlumniModal({ alumnus, onClose }: AlumniModalProps) {
               <div className="flex flex-col gap-7">
                 {alumnus.spotlight.map((item) => (
                   <div key={item.question}>
-                    <h3 className={`${SERIF} mb-2 text-lg font-semibold leading-snug text-neutral-900`}>
+                    <h3 className="mb-2 text-lg font-semibold leading-snug text-neutral-900">
                       {item.question}
                     </h3>
                     {item.answer.map((paragraph) => (

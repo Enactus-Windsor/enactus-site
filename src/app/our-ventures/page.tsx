@@ -1,23 +1,19 @@
+import type { Metadata } from "next";
+import { projectAnchorId } from "@/utils/projectAnchorId";
 import Image from "next/image";
 import { fetchEnactusProjects } from "@/data/enactusProjects";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectLogoTile from "@/components/ProjectLogoTile";
 import enactusYellow from "@/assets/enactusyellow.png";
 
-function projectAnchorId(projectName: string) {
-  return `project-${projectName
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "")}`;
-}
+export const metadata: Metadata = { title: "Our Ventures" };
 
 export default async function OurVentures() {
   const projects = await fetchEnactusProjects();
 
   return (
-    <main className="min-h-screen overflow-x-hidden bg-white text-gray-950">
-      <section className="relative isolate overflow-hidden bg-black px-4 pb-14 pt-36 text-white sm:px-6 sm:pb-16 sm:pt-40">
+    <div className="min-h-screen overflow-x-hidden bg-white text-gray-950">
+      <section className="relative isolate overflow-hidden bg-black px-4 pb-14 site-top-space text-white sm:px-6 sm:pb-16">
         <Image
           src="/images/projectsBk.jpg"
           alt=""
@@ -30,7 +26,7 @@ export default async function OurVentures() {
 
         <div className="relative mx-auto max-w-6xl">
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.28em] text-[rgba(255,196,0,0.9)]">
+            <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand">
               Student-Led Impact
             </p>
             <h1 className="mt-4 max-w-4xl text-4xl font-extrabold leading-none tracking-tight sm:text-6xl md:text-7xl">
@@ -45,7 +41,7 @@ export default async function OurVentures() {
 
           <div className="mt-12 grid border-y border-white/20 text-center sm:grid-cols-3">
             <div className="py-5">
-              <p className="text-4xl font-extrabold text-[rgba(255,196,0,0.9)]">
+              <p className="text-4xl font-extrabold text-brand">
                 {projects.length}
               </p>
               <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-white/75">
@@ -53,7 +49,7 @@ export default async function OurVentures() {
               </p>
             </div>
             <div className="border-y border-white/20 py-5 sm:border-x sm:border-y-0">
-              <p className="text-4xl font-extrabold text-[rgba(255,196,0,0.9)]">
+              <p className="text-4xl font-extrabold text-brand">
                 28+
               </p>
               <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-white/75">
@@ -61,7 +57,7 @@ export default async function OurVentures() {
               </p>
             </div>
             <div className="py-5">
-              <p className="text-4xl font-extrabold text-[rgba(255,196,0,0.9)]">
+              <p className="text-4xl font-extrabold text-brand">
                 25,000+
               </p>
               <p className="mt-1 text-sm font-bold uppercase tracking-[0.14em] text-white/75">
@@ -72,7 +68,7 @@ export default async function OurVentures() {
         </div>
       </section>
 
-      <section className="bg-[rgba(255,196,0,0.9)] px-4 py-8 sm:px-6">
+      <section className="bg-brand px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <p className="mb-5 text-center text-sm font-bold uppercase tracking-[0.24em] text-black/75">
             Current Ventures
@@ -100,7 +96,7 @@ export default async function OurVentures() {
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 grid gap-6 border-b-4 border-black pb-6 lg:grid-cols-[minmax(0,1fr)_420px] lg:items-end">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.28em] text-yellow-600">
+              <p className="text-sm font-bold uppercase tracking-[0.28em] text-brand-ink">
                 Explore the work
               </p>
               <h2 className="mt-3 text-4xl font-extrabold tracking-tight text-gray-950 md:text-5xl">
@@ -125,6 +121,6 @@ export default async function OurVentures() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

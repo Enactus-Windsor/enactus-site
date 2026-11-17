@@ -42,7 +42,7 @@ export default function ContactFormClient() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="p-6 space-y-6 w-full">
+      <form onSubmit={handleSubmit} className="min-w-0 p-6 space-y-6 w-full">
         {/* Hidden config fields */}
         <input
           type="hidden"
@@ -58,65 +58,75 @@ export default function ContactFormClient() {
         />
 
         {/* Name */}
-        <div>
-          <label className="block text-sm font-medium text-white">
+        <fieldset>
+          <legend className="block text-sm font-medium text-white">
             Name <span className="text-xs text-gray-300">(required)</span>
-          </label>
-          <div className="flex gap-4 mt-1">
+          </legend>
+          <div className="grid grid-cols-1 gap-4 mt-1 sm:grid-cols-2">
+            <label htmlFor="contact-first-name" className="sr-only">First name</label>
             <input
+              id="contact-first-name"
               type="text"
               name="first_name"
+              autoComplete="given-name"
               placeholder="First Name"
-              className="flex-1 bg-transparent border border-white/40 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              className="min-w-0 w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-brand"
               required
             />
+            <label htmlFor="contact-last-name" className="sr-only">Last name</label>
             <input
+              id="contact-last-name"
               type="text"
               name="last_name"
+              autoComplete="family-name"
               placeholder="Last Name"
-              className="flex-1 bg-transparent border border-white/40 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-yellow-400"
+              className="min-w-0 w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md focus:outline-none focus:ring-2 focus:ring-brand"
               required
             />
           </div>
-        </div>
+        </fieldset>
 
         {/* Email */}
         <div>
-          <label className="block text-sm font-medium text-white">
+          <label htmlFor="contact-email" className="block text-sm font-medium text-white">
             Email <span className="text-xs text-gray-300">(required)</span>
           </label>
           <input
+            id="contact-email"
             type="email"
             name="email"
+            autoComplete="email"
             placeholder="Email"
-            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 focus:outline-none focus:ring-2 focus:ring-brand"
             required
           />
         </div>
 
         {/* Subject */}
         <div>
-          <label className="block text-sm font-medium text-white">
+          <label htmlFor="contact-subject" className="block text-sm font-medium text-white">
             Subject <span className="text-xs text-gray-300">(required)</span>
           </label>
           <input
+            id="contact-subject"
             type="text"
             name="subject"
             placeholder="Subject"
-            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 focus:outline-none focus:ring-2 focus:ring-brand"
             required
           />
         </div>
 
         {/* Message */}
         <div>
-          <label className="block text-sm font-medium text-white">
+          <label htmlFor="contact-message" className="block text-sm font-medium text-white">
             Message <span className="text-xs text-gray-300">(required)</span>
           </label>
           <textarea
+            id="contact-message"
             name="message"
             placeholder="Write your message here..."
-            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-yellow-400"
+            className="w-full bg-transparent border border-white/40 text-white px-4 py-2 rounded-md mt-1 h-32 resize-none focus:outline-none focus:ring-2 focus:ring-brand"
             required
           />
         </div>
@@ -126,7 +136,7 @@ export default function ContactFormClient() {
           <button
             type="submit"
             disabled={submitting}
-            className="mt-4 px-12 py-3 rounded-full bg-yellow-400 text-black font-semibold hover:bg-yellow-300 transition-all duration-200 border-2 border-transparent hover:cursor-pointer disabled:opacity-50"
+            className="button-primary mt-4"
           >
             {submitting ? "Sending..." : "Submit"}
           </button>

@@ -6,6 +6,7 @@ import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import type { EnactusProject } from "@/types/enactus";
 import enactusyellow from "@/assets/enactusyellow.png";
+import { projectAnchorId } from "@/utils/projectAnchorId";
 
 interface ProjectsCarouselProps {
   projects: EnactusProject[];
@@ -14,6 +15,17 @@ interface ProjectsCarouselProps {
 export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [isHovered, setIsHovered] = useState(false);
+  const [isFocused, setIsFocused] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(true);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
 
   // Auto-scroll logic
   useEffect(() => {
@@ -47,21 +59,39 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
       }
     };
 
-    if (!isHovered) start();
+    if (!isHovered && !isFocused && !isPaused && !reducedMotion) start();
     else stop();
 
     return () => {
       stop();
     };
-  }, [isHovered]);
+  }, [isHovered, isFocused, isPaused, reducedMotion]);
 
   return (
     <div
       className="mt-10"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onFocusCapture={() => setIsFocused(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setIsFocused(false);
+      }}
     >
+      {!reducedMotion && (
+        <div className="mb-3 flex justify-end">
+          <button
+            type="button"
+            onClick={() => setIsPaused((paused) => !paused)}
+            aria-pressed={isPaused}
+            aria-controls="home-project-carousel"
+            className="rounded border border-gray-300 px-3 py-1.5 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+          >
+            {isPaused ? "Resume scrolling" : "Pause scrolling"}
+          </button>
+        </div>
+      )}
       <div
+        id="home-project-carousel"
         ref={scrollRef}
         className="flex min-w-full gap-5 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
@@ -76,7 +106,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
           return (
             <Link
               key={project.name}
-              href="/our-ventures"
+              href={`/our-ventures#${projectAnchorId(project.name)}`}
               className="group min-w-[260px] max-w-[320px] flex-shrink-0 rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="flex flex-col items-center p-5 text-center sm:p-6">
@@ -85,6 +115,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
                     src={bannerSrc}
                     alt={`${project.name} logo`}
                     fill
+                    sizes="80px"
                     className="object-contain p-2.5"
                   />
                 </div>
@@ -94,7 +125,7 @@ export default function ProjectsCarousel({ projects }: ProjectsCarouselProps) {
                 <p className="mt-2 line-clamp-4 text-sm text-slate-700">
                   {project.summary}
                 </p>
-                <span className="mt-4 text-sm font-semibold text-yellow-600 group-hover:text-yellow-500">
+                <span className="mt-4 text-sm font-semibold text-brand-ink group-hover:underline">
                   View on Our Ventures →
                 </span>
               </div>

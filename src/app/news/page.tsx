@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Archivo } from "next/font/google";
 
 type Story = {
   outletName: string;
@@ -21,10 +20,6 @@ export const metadata: Metadata = {
   title: "In the News",
 };
 
-const headlineFont = Archivo({
-  subsets: ["latin"],
-  weight: ["800"],
-});
 
 const stories: Story[] = [
   {
@@ -138,9 +133,9 @@ function StoryCard({
       <p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-600">
         {outletName}
       </p>
-      <h3 className="mt-2 text-xl font-bold leading-tight text-slate-900">
+      <h2 className="mt-2 text-xl font-bold leading-tight text-slate-900">
         {headline}
-      </h3>
+      </h2>
       <p className="mt-2 text-sm font-semibold text-slate-700">
         Publication Date: {publicationDate}
       </p>
@@ -150,7 +145,7 @@ function StoryCard({
         href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
-        className="mt-6 inline-flex w-fit items-center justify-center bg-[rgba(255,196,0,0.9)] px-6 py-3 text-base font-semibold text-black shadow-sm transition hover:brightness-95"
+        className="button-primary mt-6 w-fit shadow-sm"
       >
         {buttonLabel}
       </a>
@@ -174,9 +169,9 @@ export default function NewsPage() {
           <div className="absolute inset-0 bg-black/20" />
         </div>
 
-        <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-36 text-center text-white sm:px-6 sm:pb-14 sm:pt-44">
+        <div className="mx-auto w-full max-w-6xl px-4 pb-10 site-top-space text-center text-white sm:px-6 sm:pb-14">
           <h1
-            className={`${headlineFont.className} text-5xl font-extrabold leading-none tracking-tight text-[rgba(255,196,0,0.9)] [text-shadow:0_4px_18px_rgba(0,0,0,0.55)] sm:text-6xl md:text-8xl`}
+            className="font-heading text-5xl font-extrabold leading-none tracking-tight text-brand [text-shadow:0_4px_18px_rgba(0,0,0,0.55)] sm:text-6xl md:text-8xl"
           >
             Ventures in the Press
           </h1>
@@ -186,7 +181,7 @@ export default function NewsPage() {
         </div>
       </section>
 
-      <section className="-mt-px bg-[rgba(255,196,0,0.9)] py-14">
+      <section className="-mt-px bg-brand py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {stories.map((story) => (

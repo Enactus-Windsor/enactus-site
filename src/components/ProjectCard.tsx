@@ -49,14 +49,14 @@ export default function ProjectCard({
   return (
     <article
       id={anchorId}
-      className="scroll-mt-28 border border-gray-200 bg-white shadow-sm"
+      className="site-anchor border border-gray-200 bg-white shadow-sm"
     >
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-controls={contentId}
-        className="grid w-full gap-5 border-l-4 border-[rgba(255,196,0,0.9)] p-5 text-left transition-colors hover:bg-gray-50 sm:grid-cols-[6rem_minmax(0,1fr)_3rem] sm:items-center sm:p-6"
+        className="grid w-full gap-5 border-l-4 border-brand p-5 text-left transition-colors hover:bg-gray-50 sm:grid-cols-[6rem_minmax(0,1fr)_3rem] sm:items-center sm:p-6"
       >
         <div className="relative h-20 w-20 overflow-hidden border border-gray-200 bg-white p-2.5">
           <Image
@@ -71,7 +71,7 @@ export default function ProjectCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             {index && (
-              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-yellow-600">
+              <span className="text-xs font-extrabold uppercase tracking-[0.22em] text-brand-ink">
                 Venture {String(index).padStart(2, "0")}
               </span>
             )}
@@ -106,7 +106,7 @@ export default function ProjectCard({
           className="grid gap-8 border-t border-gray-200 px-5 pb-6 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]"
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-yellow-600">
+            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-ink">
               Overview
             </p>
             {project.overview && (
@@ -117,7 +117,7 @@ export default function ProjectCard({
           </div>
 
           {project.members?.length ? (
-            <aside className="border-l-4 border-[rgba(255,196,0,0.9)] bg-gray-50 p-5">
+            <aside className="border-l-4 border-brand bg-gray-50 p-5">
               <h4 className="text-xs font-bold uppercase tracking-[0.22em] text-gray-500">
                 Venture Leadership
               </h4>

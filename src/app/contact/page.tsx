@@ -13,7 +13,7 @@ export default function Contact() {
     <div className="relative min-h-screen text-white">
       <Background src={contactbg} overlay />
 
-      <main className="flex flex-col items-center justify-center px-6 pb-12 pt-32 lg:px-20">
+      <div className="flex flex-col items-center justify-center px-6 pb-12 site-top-space lg:px-20">
         <div className="max-w-7xl w-full grid grid-cols-1 md:grid-cols-2 gap-12">
           {/* Contact Info */}
           <div className="space-y-6">
@@ -30,7 +30,7 @@ export default function Contact() {
               <p>Windsor, Ontario, Canada, N9B 3P4</p>
               <a
                 href="mailto:enactus@uwindsor.ca"
-                className="text-yellow-400 underline hover:underline block mt-3"
+                className="text-brand underline hover:underline block mt-3"
               >
                 enactus@uwindsor.ca
               </a>
@@ -40,7 +40,7 @@ export default function Contact() {
           {/* Contact Form (Client Component with toast) */}
           <ContactFormClient />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

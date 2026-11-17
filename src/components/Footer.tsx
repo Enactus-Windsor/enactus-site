@@ -5,7 +5,7 @@ import { TablerBrandLinkedin } from "../components/icons/Linkedin";
 import logo from "../assets/enactuswindsorblack.png";
 export default function Footer() {
   return (
-    <footer className="bg-yellow-500 border-t-2 border-black text-center py-8 px-4 text-black">
+    <footer className="bg-brand border-t-2 border-black text-center py-8 px-4 text-black">
       <div className="flex flex-col items-center justify-center space-y-2">
         {/* Logo placeholder */}
         <Image src={logo} alt="Enactus Logo" className="h-18 w-auto" />

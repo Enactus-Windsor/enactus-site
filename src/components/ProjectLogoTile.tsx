@@ -28,7 +28,8 @@ export default function ProjectLogoTile({
       window.history.pushState(null, "", href);
     }
     window.dispatchEvent(new Event("hashchange"));
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reducedMotion ? "instant" : "smooth", block: "start" });
   }
 
   return (

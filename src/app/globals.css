@@ -3,30 +3,83 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --brand-yellow: #ffc400;
+  --brand-yellow-hover: #ffd43b;
+  --brand-yellow-ink: #855800;
+  --site-header-h: 9rem;
+  --toastify-font-family: Arial, Helvetica, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-archivo), Arial, Helvetica, sans-serif;
+  --color-brand: var(--brand-yellow);
+  --color-brand-hover: var(--brand-yellow-hover);
+  --color-brand-ink: var(--brand-yellow-ink);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4 {
+    font-family: var(--font-archivo), Arial, Helvetica, sans-serif;
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+}
+
+#main-content:focus { outline: none; }
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  transform: translateY(-200%);
+  border-radius: 0.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--brand-yellow);
+  color: #000;
+  font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.site-top-space { padding-top: calc(var(--site-header-h) + 2.5rem); }
+.site-anchor { scroll-margin-top: calc(var(--site-header-h) + 1rem); }
+
+@layer components {
+  .button-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid transparent;
+    border-radius: 0.25rem;
+    background: var(--brand-yellow);
+    padding: 0.75rem 1.5rem;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 150ms;
+  }
+  .button-primary:hover { background: var(--brand-yellow-hover); }
+  .button-primary:disabled { cursor: wait; opacity: 0.5; }
+
 }
 
 .hl { position: relative; display: inline-block; }
@@ -40,7 +93,7 @@ body {
   z-index: 1;
 }
 .hlInk path {
-  stroke: #facc15;
+  stroke: var(--brand-yellow);
   stroke-width: 2.25;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -88,4 +141,13 @@ body {
 @keyframes almPop {
   from { opacity: 0; transform: translateY(16px) scale(.985); }
   to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }
