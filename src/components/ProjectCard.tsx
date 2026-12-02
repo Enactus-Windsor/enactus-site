@@ -82,7 +82,7 @@ export default function ProjectCard({
             )}
           </div>
 
-          <h3 className="mt-2 text-2xl font-extrabold leading-tight text-gray-950 sm:text-4xl">
+          <h3 className="mt-2 break-words text-2xl font-extrabold leading-tight text-gray-950 sm:text-4xl">
             {displayName}
           </h3>
           {project.summary && (
@@ -103,18 +103,22 @@ export default function ProjectCard({
       {open && (
         <div
           id={contentId}
-          className="grid gap-8 border-t border-gray-200 px-5 pb-6 pt-6 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]"
+          className={`grid gap-8 border-t border-gray-200 px-5 pb-6 pt-6 sm:px-6 ${
+            project.overview && project.members?.length
+              ? "lg:grid-cols-[minmax(0,1fr)_300px]"
+              : ""
+          }`}
         >
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-ink">
-              Overview
-            </p>
-            {project.overview && (
+          {project.overview ? (
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.24em] text-brand-ink">
+                Overview
+              </p>
               <p className="mt-3 max-w-3xl text-base leading-7 text-gray-800">
                 {project.overview}
               </p>
-            )}
-          </div>
+            </div>
+          ) : null}
 
           {project.members?.length ? (
             <aside className="border-l-4 border-brand bg-gray-50 p-5">

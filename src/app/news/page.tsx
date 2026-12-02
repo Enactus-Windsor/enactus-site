@@ -24,6 +24,26 @@ export const metadata: Metadata = {
 const stories: Story[] = [
   {
     outletName: "University of Windsor",
+    headline: "Fish waste innovation earns Windsor students People’s Choice Award",
+    publicationDate: "November 18, 2026",
+    summary:
+      "Enactus Windsor’s 100% Fish team won the audience-voted People’s Choice Award and a $2,500 prize at the Binational AquaHacking Challenge finale in Detroit. The venture turns fish-processing waste into products such as dog treats and collagen cream.",
+    href: "https://www.uwindsor.ca/news/2026-11-12/fish-waste-innovation-earns-windsor-students-people%E2%80%99s-choice-award",
+    buttonLabel: "Read More",
+    imageSrc: "/images/news/100-percent-fish-award-2026.jpg",
+  },
+  {
+    outletName: "University of Windsor",
+    headline: "Young entrepreneurs put ideas into action at University of Windsor Market Day",
+    publicationDate: "November 9, 2026",
+    summary:
+      "Students in Grades 7 to 12 pitched and sold products from their own businesses at UWindsor’s Market Day. With support from Odette School of Business mentors, Enactus Windsor’s Ascent program helped students from seven local schools launch 103 businesses during the fall semester.",
+    href: "https://www.uwindsor.ca/news/2026-11-09/young-entrepreneurs-put-ideas-action-university-windsor-market-day",
+    buttonLabel: "Read More",
+    imageSrc: "/images/news/market-day-2026.jpg",
+  },
+  {
+    outletName: "University of Windsor",
     headline:
       "From fish byproducts to invasive plants: UWindsor’s Enactus team earns national recognition for two sustainability projects",
     publicationDate: "June 3, 2026",

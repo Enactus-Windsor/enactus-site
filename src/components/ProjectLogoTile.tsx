@@ -47,7 +47,9 @@ export default function ProjectLogoTile({
           className="object-contain"
         />
       </div>
-      <p className="mt-3 text-sm font-bold text-gray-950">{projectName}</p>
+      <p className="mt-3 max-w-full break-words text-sm font-bold text-gray-950">
+        {projectName}
+      </p>
     </a>
   );
 }

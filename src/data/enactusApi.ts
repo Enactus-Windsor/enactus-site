@@ -64,16 +64,9 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
           image: "/images/pfp/MatthewTracey.jpg",
         },
         {
-          name: "Helen Yousif",
+          name: "Zeinab Kalakech",
           role: "Executive Assistant",
-          linkedin: "https://www.linkedin.com/in/helen-yousif-061230338/",
-          image: "/images/pfp/HelenYousif.jpeg",
-        },
-        {
-          name: "Harris Sami",
-          role: "Executive Assistant",
-          linkedin: "https://www.linkedin.com/in/harris-sami-a75b99355/",
-          image: "/images/pfp/HarrisSami.jpg",
+          image: "/images/pfp/ZeinabKalakech.jpg",
         },
       ],
     },
@@ -90,7 +83,7 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
         },
         {
           name: "Andrew Booth",
-          role: "CEO",
+          role: "Founder/CEO",
           department: "100% Fish",
           linkedin: "https://www.linkedin.com/in/andrewbooth-/",
           image: "/images/pfp/andrewbooth.jpg",
@@ -104,10 +97,26 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
         },
         {
           name: "Nash Wilkins",
-          role: "CEO",
-          department: "MycoVolt",
+          role: "Co-CEO",
+          department: "MoneyWise",
           linkedin: "https://www.linkedin.com/in/nash-wilkins/",
           image: "/images/pfp/NashWilkins.jpg",
+        },
+        {
+          name: "Ocean Rajpoot",
+          role: "Co-CEO",
+          department: "MoneyWise",
+          image: "/images/pfp/OceanRajpoot.jpg",
+        },
+        {
+          name: "Sofia Asparkis",
+          role: "Co-Founder",
+          department: "HerAutonomy Collective",
+        },
+        {
+          name: "Yasmeen Zabian",
+          role: "Co-Founder",
+          department: "HerAutonomy Collective",
         },
         {
           name: "Massimo Gualtieri",

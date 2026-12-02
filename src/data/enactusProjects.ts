@@ -6,6 +6,8 @@ import reedifyLogo from "@/assets/projectlogos/reedify.png";
 import fishLogo from "@/assets/projectlogos/fishLogo.png";
 import secRiseLogo from "@/assets/projectlogos/secRiseLogo.jpeg";
 import crispLabsLogo from "@/assets/projectlogos/CrispLabs.png";
+import herAutonomyLogo from "@/assets/projectlogos/herautonomy-collective.png";
+import moneyWiseLogo from "@/assets/projectlogos/moneywise.png";
 import sparkLogo from "@/assets/projectlogos/SparkLogo.jpg";
 
 export async function fetchEnactusProjects(): Promise<EnactusProject[]> {
@@ -53,22 +55,45 @@ export async function fetchEnactusProjects(): Promise<EnactusProject[]> {
       members: [
         {
           name: "Andrew Booth",
-          role: "CEO",
+          role: "Founder/CEO",
           department: "100% Fish",
         },
       ],
     },
     {
+      name: "MoneyWise",
+      banner: moneyWiseLogo,
+      departmentLead: "Nash Wilkins & Ocean Rajpoot",
+      summary:
+        "Offers free financial literacy and scam prevention workshops for Windsor-Essex residents.",
+      overview:
+        "MoneyWise is a free financial literacy and scam prevention program that equips Windsor-Essex residents with the knowledge to manage their money confidently and protect themselves from fraud. We deliver interactive workshops in partnership with local financial institutions, combining practical education on banking, budgeting and credit with real-world fraud awareness. The program serves retirement homes, newcomer centres, community NGOs and high schools across the region. Our goal is a financially educated community that is safe from scams.",
+      members: [
+        { name: "Nash Wilkins", role: "Co-CEO", department: "MoneyWise" },
+        { name: "Ocean Rajpoot", role: "Co-CEO", department: "MoneyWise" },
+      ],
+    },
+    {
+      name: "HerAutonomy Collective",
+      banner: herAutonomyLogo,
+      departmentLead: "Sofia Asparkis & Yasmeen Zabian",
+      summary:
+        "Provides free hygiene essentials, personal care packages, and resources for women across Windsor-Essex.",
+      overview:
+        "HerAutonomy Collective is dedicated to creating a community where every woman feels supported, valued, and empowered. Through two meaningful initiatives, the Collective works to make care more accessible and personal. Take What You Need provides free access to everyday hygiene and personal care essentials, while Here with Her offers thoughtfully curated care packages and resources that reflect the individual needs of women. With compassion, dignity, and autonomy at the heart of its work, HerAutonomy Collective aims to make a lasting difference in the lives of women across Windsor-Essex.",
+      members: [
+        { name: "Sofia Asparkis", role: "Co-Founder" },
+        { name: "Yasmeen Zabian", role: "Co-Founder" },
+      ],
+    },
+    {
       name: "MycoVolt",
       banner: mycovoltLogo,
-      departmentLead: "Nash Wilkins",
+      departmentLead: "",
       summary:
         "Explores mushroom-based, eco-friendly battery alternatives using fungal root structures.",
       overview:
         "MycoVolt explores the potential of mushrooms in the development of sustainable energy solutions. By using the root structure of fungi, the team is researching how organic materials can be used to create eco-friendly batteries. This innovative approach reduces reliance on harmful chemicals and metals and also opens the door for greener, biodegradable alternatives in energy storage.",
-      members: [
-        { name: "Nash Wilkins", role: "CEO", department: "MycoVolt" },
-      ],
     },
     {
       name: "Node3",

@@ -12,6 +12,8 @@ import johns from "@/assets/johnsOfoods.png";
 import epicentre from "@/assets/uwinEpicentre.png";
 import rgGroup from "@/assets/rgGroup.jpeg";
 import cfk from "@/assets/cfk.jpeg";
+import downtownMission from "@/assets/downtown-mission.png";
+import caldwellFirstNation from "@/assets/caldwell-first-nation.png";
 
 import { fetchEnactusProjects } from "@/data/enactusProjects";
 import type { EnactusProject } from "@/types/enactus";
@@ -188,14 +190,16 @@ export default async function Home() {
           </h2>
           <OurSupporters
             supporters={[
-              uwindsor,
-              odette,
-              johns,
-              glier,
-              highline,
-              epicentre,
-              rgGroup,
-              cfk,
+              { name: "University of Windsor", logo: uwindsor },
+              { name: "Odette School of Business", logo: odette },
+              { name: "John O’s Foods", logo: johns },
+              { name: "Great Lakes Institute for Environmental Research", logo: glier },
+              { name: "Highline Mushrooms", logo: highline },
+              { name: "EPICentre", logo: epicentre },
+              { name: "RG Group", logo: rgGroup },
+              { name: "Computers for Kids", logo: cfk },
+              { name: "The Downtown Mission", logo: downtownMission },
+              { name: "Caldwell First Nation", logo: caldwellFirstNation },
             ]}
           />
         </div>
