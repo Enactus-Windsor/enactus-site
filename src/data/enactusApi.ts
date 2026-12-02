@@ -66,6 +66,7 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
         {
           name: "Zeinab Kalakech",
           role: "Executive Assistant",
+          linkedin: "https://www.linkedin.com/in/zeinabkalakech/",
           image: "/images/pfp/ZeinabKalakech.jpg",
         },
       ],
@@ -106,6 +107,7 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
           name: "Ocean Rajpoot",
           role: "Co-CEO",
           department: "MoneyWise",
+          linkedin: "https://www.linkedin.com/in/ocean-rajpoot/",
           image: "/images/pfp/OceanRajpoot.jpg",
         },
         {
@@ -117,6 +119,7 @@ export async function fetchEnactusTeams(): Promise<EnactusTeam[]> {
           name: "Yasmeen Zabian",
           role: "Co-Founder",
           department: "HerAutonomy Collective",
+          linkedin: "https://www.linkedin.com/in/yasmeen-zabian-879350406/",
         },
         {
           name: "Massimo Gualtieri",
