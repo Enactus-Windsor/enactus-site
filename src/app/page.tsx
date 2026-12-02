@@ -9,8 +9,8 @@ import uwindsor from "@/assets/uwindsor.png";
 import glier from "@/assets/glier.png";
 import highline from "@/assets/highline.png";
 import johns from "@/assets/johnsOfoods.png";
-import epicentre from "@/assets/uwinEpicentre.png";
-import rgGroup from "@/assets/rgGroup.jpeg";
+import researchAndInnovation from "@/assets/uwinEpicentre.png";
+import rondeauGagneGroup from "@/assets/rgGroup.jpeg";
 import cfk from "@/assets/cfk.jpeg";
 import downtownMission from "@/assets/downtown-mission.png";
 import caldwellFirstNation from "@/assets/caldwell-first-nation.png";
@@ -195,8 +195,11 @@ export default async function Home() {
               { name: "John O’s Foods", logo: johns },
               { name: "Great Lakes Institute for Environmental Research", logo: glier },
               { name: "Highline Mushrooms", logo: highline },
-              { name: "EPICentre", logo: epicentre },
-              { name: "RG Group", logo: rgGroup },
+              {
+                name: "University of Windsor Research and Innovation",
+                logo: researchAndInnovation,
+              },
+              { name: "Rondeau-Gagné Group", logo: rondeauGagneGroup },
               { name: "Computers for Kids", logo: cfk },
               { name: "The Downtown Mission", logo: downtownMission },
               { name: "Caldwell First Nation", logo: caldwellFirstNation },
